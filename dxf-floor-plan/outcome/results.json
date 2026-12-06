@@ -1,0 +1,51 @@
+{
+  "1.0.0": {
+    "at": "2026-12-06",
+    "cost": {
+      "api_usd": null,
+      "compute_secs_avg": 3.31
+    },
+    "env": "darwin-a8f040c2",
+    "failed": [],
+    "history": [
+      {
+        "at": "2026-12-06T15:59:01",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "local-python",
+        "run": "r_6723f1353e",
+        "secs": 3.91
+      },
+      {
+        "at": "2026-12-06T15:59:04",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "local-python",
+        "run": "r_336507327b",
+        "secs": 3.05
+      },
+      {
+        "at": "2026-12-06T15:59:07",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "local-python",
+        "run": "r_0e3238b380",
+        "secs": 2.98
+      }
+    ],
+    "inputs": "default",
+    "ok": true,
+    "passed": 5,
+    "reliability": {
+      "ok": 3,
+      "total": 3
+    },
+    "route": "local-python",
+    "run": "r_0e3238b380",
+    "secs": 2.98,
+    "total": 5
+  }
+}

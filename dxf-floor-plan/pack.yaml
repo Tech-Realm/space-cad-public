@@ -1,0 +1,75 @@
+name: dxf-floor-plan
+version: 1.0.0
+category: cad
+summary: "A JSON brief of rooms, doors and windows becomes a layered DXF floor plan (AutoCAD 2000 format, metres or millimetres), an SVG preview and a report that reads the DXF back and checks areas, layers and closed walls. Python only, no CAD software."
+featured: false
+tier: useful
+saves: "A CAD program and a drafting session for the first drawing of a floor plan. No CAD software, no account, no key."
+insight: "An AutoCAD 2000 DXF needs a header, nine symbol tables, block records, an objects dictionary, unique handles and subclass markers; a hand-written file usually misses one and will not open. This pack writes them all and proves the file by reading it back."
+needs:
+  env: []
+  tools: ["python3"]
+tested_with: ["claude-fable-5-2"]
+license: MIT
+rights: "Our own spec and code (TechRealm), MIT."
+status: tested
+proven: true
+public_candidate: true
+keys_required: none
+routes:
+  - id: local-python
+    cost: local
+    needs: {env: [], tools: ["python3"]}
+    description: "python3 code/floorplan.py build brief.json --out-dir out/ writes the DXF, the SVG preview and the verification report, offline"
+    note: "tier: local; cost: USD 0; Python 3.9+ standard library only"
+level: L0
+outcome_id: "dxf-floor-plan"
+outcome: "A DXF floor plan on layers WALLS, DOORS, WINDOWS, TEXT and DIMENSIONS with door swings, window lines, room labels with areas and overall dimensions, plus an SVG preview and a round-trip verification report."
+inputs: "a JSON brief: rooms as rectangles or right-angled polygons in metres, wall thickness, doors and windows on named walls (see spec/SPEC.md)"
+tools: "python3"
+compute: own
+domain_knowledge: "spec/SPEC.md"
+evidence: "examples/ (DXF, SVG and report per fixture, plus an independent ezdxf read)"
+compatibility: "macOS and Linux; Python 3.9+"
+paid_required: false
+own_route: local-python
+authored_by: agent:packs
+permissions:
+  network: "none"
+  paths: "reads the brief you name; writes only into the output folder you name"
+  keys: "none"
+  side_effects: "none"
+checks:
+  - name: roundtrip-areas-and-walls
+    run: "python3 code/check_roundtrip.py"
+    expect_stdout: "roundtrip ok: 2 plans, 4 rooms, every area within 0.5%, walls closed, 30 of 30 checks passed"
+    expect_exit: 0
+    timeout: 120
+    network: false
+  - name: examples-are-fresh
+    run: "python3 code/check_examples.py"
+    expect_stdout: "examples ok: 6 files identical to a fresh build"
+    expect_exit: 0
+    timeout: 120
+    network: false
+  - name: invalid-briefs-refused
+    run: "python3 code/check_invalid.py"
+    expect_stdout: "invalid ok: fixture rejected with 6 reasons, 9 more bad briefs rejected, nothing written"
+    expect_exit: 0
+    timeout: 120
+    network: false
+  - name: damaged-dxf-caught
+    run: "python3 code/check_tamper.py"
+    expect_stdout: "tamper ok: 10 damaged files caught by verify"
+    expect_exit: 0
+    timeout: 120
+    network: false
+  - name: cli-build-verify-preview
+    run: "sh code/check_cli.sh"
+    expect_stdout: "cli ok: build, verify and preview agree; invalid brief refused"
+    expect_exit: 0
+    timeout: 120
+    network: false
+rubric:
+  - "The DXF opens in a CAD program or viewer and shows walls, doors with swing arcs, windows, labels and overall dimensions on their own layers."
+  - "Every room area in the report matches the brief within 0.5% and the report ends with all checks passed."

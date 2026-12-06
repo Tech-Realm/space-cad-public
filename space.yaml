@@ -1,0 +1,9 @@
+id: cad-public
+title: "CAD and drawings (public packs)"
+category: engineering
+category_title: "Engineering"
+visibility: public-approved
+owner: waleed
+description: "Real CAD files from plain briefs, verified by reading the file back: floor plans as DXF with an SVG preview."
+license: MIT
+env: []

@@ -1,0 +1,17 @@
+{
+ "name": "Broken plan",
+ "units": "m",
+ "wall_thickness": 0.2,
+ "rooms": [
+  {"id": "hall", "name": "Hall", "rect": {"x": 0, "y": 0, "w": 4, "h": 3}, "area_m2": 15},
+  {"id": "store", "name": "Store", "rect": {"x": 4.1, "y": 0, "w": 3, "h": 3}},
+  {"id": "attic", "name": "Attic", "polygon": [[0, 5], [4, 5], [3, 8], [0, 8]]}
+ ],
+ "doors": [
+  {"id": "wide", "room": "hall", "wall": "west", "offset": 0, "width": 3.5},
+  {"id": "lost", "room": "cellar", "wall": "south", "offset": 1, "width": 0.9}
+ ],
+ "windows": [
+  {"id": "top", "room": "store", "wall": "top", "offset": 1, "width": 1}
+ ]
+}

@@ -1,0 +1,139 @@
+{
+ "plan": "L-shaped studio",
+ "dxf": "l-shaped-studio.dxf",
+ "dxf_version": "AC1015",
+ "units": "mm",
+ "wall_thickness_m": 0.2,
+ "rooms": [
+  {
+   "id": "main",
+   "name": "Studio",
+   "brief_area_m2": 33.0,
+   "dxf_area_m2": 33.0,
+   "label_area_m2": 33.0,
+   "diff_percent": 0.0,
+   "ok": true
+  },
+  {
+   "id": "bath",
+   "name": "Bathroom",
+   "brief_area_m2": 6.16,
+   "dxf_area_m2": 6.16,
+   "label_area_m2": 6.16,
+   "diff_percent": 0.0,
+   "ok": true
+  }
+ ],
+ "total_room_area_m2": {
+  "brief": 39.16,
+  "dxf": 39.16,
+  "label": 39.16
+ },
+ "layers": {
+  "WALLS": {
+   "LWPOLYLINE": 1
+  },
+  "DOORS": {
+   "LINE": 2,
+   "ARC": 2
+  },
+  "WINDOWS": {
+   "LINE": 12
+  },
+  "TEXT": {
+   "TEXT": 6
+  },
+  "DIMENSIONS": {
+   "LINE": 10,
+   "TEXT": 2
+  },
+  "ROOMS": {
+   "LWPOLYLINE": 2
+  }
+ },
+ "checks": [
+  {
+   "check": "file-structure",
+   "ok": true,
+   "detail": "sections HEADER, CLASSES, TABLES, BLOCKS, ENTITIES, OBJECTS, ends with EOF"
+  },
+  {
+   "check": "header-version-units",
+   "ok": true,
+   "detail": "$ACADVER AC1015, $INSUNITS 4 (millimetres), metric"
+  },
+  {
+   "check": "required-tables",
+   "ok": true,
+   "detail": "all 9 tables, both layout blocks and the root dictionary are present"
+  },
+  {
+   "check": "handles",
+   "ok": true,
+   "detail": "68 handles, all unique and below $HANDSEED; every owner exists; all 37 entities belong to model space"
+  },
+  {
+   "check": "layers-exist",
+   "ok": true,
+   "detail": "layer table has 0, WALLS, DOORS, WINDOWS, TEXT, DIMENSIONS, ROOMS; every entity sits on a defined layer"
+  },
+  {
+   "check": "entity-counts",
+   "ok": true,
+   "detail": "37 entities: DIMENSIONS 10 LINE+2 TEXT; DOORS 2 ARC+2 LINE; ROOMS 2 LWPOLYLINE; TEXT 6 TEXT; WALLS 1 LWPOLYLINE; WINDOWS 12 LINE"
+  },
+  {
+   "check": "room-area main",
+   "ok": true,
+   "detail": "brief 33.000 m2, DXF outline 33.000 m2 (0.000% apart), label 'Studio' reads 33.00 m2"
+  },
+  {
+   "check": "room-area bath",
+   "ok": true,
+   "detail": "brief 6.160 m2, DXF outline 6.160 m2 (0.000% apart), label 'Bathroom' reads 6.16 m2"
+  },
+  {
+   "check": "total-area",
+   "ok": true,
+   "detail": "brief 39.160 m2, DXF outlines 39.160 m2, label 39.16 m2"
+  },
+  {
+   "check": "walls-close",
+   "ok": true,
+   "detail": "1 wall outlines, all closed polylines with square corners; wall footprint 6.080 m2, expected 6.080 m2 from the brief"
+  },
+  {
+   "check": "doors",
+   "ok": true,
+   "detail": "2 doors: each has a leaf and a 90 degree swing arc at its hinge, none wider than its wall"
+  },
+  {
+   "check": "windows",
+   "ok": true,
+   "detail": "4 windows: each has two jamb lines and a glass line in the middle of its wall, none wider than its wall"
+  },
+  {
+   "check": "dimensions",
+   "ok": true,
+   "detail": "overall 7.400 x 6.400 m measured from the wall outlines; dimension texts read 7.400 x 6.400 m"
+  },
+  {
+   "check": "extents",
+   "ok": true,
+   "detail": "$EXTMIN (-1212, -2092) and $EXTMAX (7310, 6310) contain every entity"
+  },
+  {
+   "check": "preview-same-geometry",
+   "ok": true,
+   "detail": "the SVG drawn from the parsed DXF is identical to the SVG drawn from the brief"
+  }
+ ],
+ "passed": true,
+ "sha256": "b24e647e4514d8bf41ebf46b173d5b031a550d1dcc35cad12d9b4c5996a399cf",
+ "wall_footprint_m2": 6.08,
+ "overall_size_m": [
+  7.4,
+  6.4
+ ],
+ "summary": "15 of 15 checks passed"
+}

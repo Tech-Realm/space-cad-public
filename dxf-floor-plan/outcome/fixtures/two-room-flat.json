@@ -1,0 +1,18 @@
+{
+ "name": "Two-room flat",
+ "units": "m",
+ "wall_thickness": 0.2,
+ "rooms": [
+  {"id": "living", "name": "Living room", "rect": {"x": 0, "y": 0, "w": 5, "h": 4}, "area_m2": 20},
+  {"id": "bedroom", "name": "Bedroom", "rect": {"x": 5.2, "y": 0, "w": 3.5, "h": 4}}
+ ],
+ "doors": [
+  {"id": "front", "room": "living", "wall": "south", "offset": 1.0, "width": 0.9, "swing": "in", "hinge": "start"},
+  {"id": "bedroom-door", "room": "living", "wall": "east", "offset": 1.5, "width": 0.8, "swing": "out", "hinge": "start"}
+ ],
+ "windows": [
+  {"id": "living-window", "room": "living", "wall": "north", "offset": 1.5, "width": 2.0},
+  {"id": "bedroom-window", "room": "bedroom", "wall": "north", "offset": 0.75, "width": 2.0},
+  {"id": "bedroom-side", "room": "bedroom", "wall": "east", "offset": 1.2, "width": 1.6}
+ ]
+}

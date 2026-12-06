@@ -1,0 +1,20 @@
+{
+ "name": "L-shaped studio",
+ "units": "mm",
+ "wall_thickness": 0.2,
+ "text_height": 0.22,
+ "rooms": [
+  {"id": "main", "name": "Studio", "polygon": [[0, 0], [7, 0], [7, 3], [4, 3], [4, 6], [0, 6]], "area_m2": 33},
+  {"id": "bath", "name": "Bathroom", "rect": {"x": 4.2, "y": 3.2, "w": 2.8, "h": 2.2}}
+ ],
+ "doors": [
+  {"id": "front", "room": "main", "wall": "w1", "offset": 5.5, "width": 0.9, "swing": "in", "hinge": "end"},
+  {"id": "bath-door", "room": "bath", "wall": "west", "offset": 0.4, "width": 0.7, "swing": "in", "hinge": "start"}
+ ],
+ "windows": [
+  {"id": "west-window", "room": "main", "wall": "w6", "offset": 1.0, "width": 1.8},
+  {"id": "north-window", "room": "main", "wall": "w5", "offset": 1.0, "width": 1.6},
+  {"id": "east-window", "room": "main", "wall": "w2", "offset": 0.8, "width": 1.4},
+  {"id": "bath-window", "room": "bath", "wall": "east", "offset": 0.6, "width": 0.8}
+ ]
+}

@@ -1,0 +1,42 @@
+Independent read of the two example DXF files with ezdxf (a third-party DXF library), run once on the author machine on 2026-12-06.
+ezdxf is not a dependency of this pack. The Defpoints layer in the layer lists is added by ezdxf when it loads a file; it is not in the DXF.
+
+ezdxf 1.4.5 - independent reader, not part of the pack
+
+file: two-room-flat.dxf
+  loaded with ezdxf.readfile (strict, no recover): yes
+  dxfversion: AC1015  $INSUNITS: 6  units: 6
+  layers: 0, DIMENSIONS, DOORS, Defpoints, ROOMS, TEXT, WALLS, WINDOWS
+  audit errors: 0  audit fixes: 0
+  modelspace entities: 34
+    DIMENSIONS/LINE          10
+    DIMENSIONS/TEXT          2
+    DOORS/ARC                2
+    DOORS/LINE               2
+    ROOMS/LWPOLYLINE         2
+    TEXT/TEXT                6
+    WALLS/LWPOLYLINE         1
+    WINDOWS/LINE             9
+    ROOMS outline closed=True area=20.000 m2
+    ROOMS outline closed=True area=14.000 m2
+  WALLS outlines closed: True
+  recover-mode audit errors: 0  fixes: 0
+
+file: l-shaped-studio.dxf
+  loaded with ezdxf.readfile (strict, no recover): yes
+  dxfversion: AC1015  $INSUNITS: 4  units: 4
+  layers: 0, DIMENSIONS, DOORS, Defpoints, ROOMS, TEXT, WALLS, WINDOWS
+  audit errors: 0  audit fixes: 0
+  modelspace entities: 37
+    DIMENSIONS/LINE          10
+    DIMENSIONS/TEXT          2
+    DOORS/ARC                2
+    DOORS/LINE               2
+    ROOMS/LWPOLYLINE         2
+    TEXT/TEXT                6
+    WALLS/LWPOLYLINE         1
+    WINDOWS/LINE             12
+    ROOMS outline closed=True area=33.000 m2
+    ROOMS outline closed=True area=6.160 m2
+  WALLS outlines closed: True
+  recover-mode audit errors: 0  fixes: 0
